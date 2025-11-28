@@ -1,0 +1,1569 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mexadrinks - Canastas Corporativas</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Variables CSS con la paleta de colores proporcionada */
+        :root {
+            --color-primary: rgb(60,157,67);
+            --color-bright: rgb(204,225,184);
+            --color-dark: rgb(20,97,71);
+            --color-light: rgb(210,225,144);
+            --color-white: #FFFFFF;
+            --color-gray: #f5f5f5;
+            --font-primary: 'Helvetica Neue', Arial, sans-serif;
+            --font-secondary: Georgia, serif;
+            --transition: all 0.3s ease;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        /* Reset y estilos base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-primary);
+            line-height: 1.6;
+            color: var(--color-dark);
+            background-color: var(--color-white);
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-secondary);
+            margin-bottom: 1rem;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.8rem;
+            background-color: var(--color-primary);
+            color: var(--color-white);
+            border: none;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .btn:hover {
+            background-color: var(--color-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--color-primary);
+            color: var(--color-primary);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--color-primary);
+            color: var(--color-white);
+        }
+
+        .section {
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--color-primary);
+        }
+
+        /* Header */
+        header {
+            background-color: var(--color-white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-img {
+            height: 60px;
+            width: auto;
+        }
+
+        .logo-text {
+            font-family: var(--font-secondary);
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            margin-left: 0.5rem;
+        }
+
+        .nav-list {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--color-primary);
+            transition: var(--transition);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .cart-icon {
+            position: relative;
+            font-size: 1.5rem;
+            color: var(--color-primary);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: var(--color-dark);
+            color: var(--color-white);
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('media/mexadrinks.jpg') center/cover no-repeat;
+            color: var(--color-white);
+            padding: 8rem 0 5rem;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--color-white);
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 2.5rem;
+            color: var(--color-light);
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        /* Baskets Section */
+        .baskets-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .basket-card {
+            background-color: var(--color-white);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+        }
+
+        .basket-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .basket-image {
+            height: 250px;
+            background-color: var(--color-gray);
+            background-size: cover;
+            background-position: center;
+        }
+
+        .basket-content {
+            padding: 1.5rem;
+        }
+
+        .basket-content h3 {
+            margin-bottom: 1rem;
+            color: var(--color-dark);
+        }
+
+        .basket-content p {
+            margin-bottom: 1.5rem;
+        }
+
+        /* Basket Types Section */
+        .basket-types {
+            background-color: var(--color-bright);
+        }
+
+        .types-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .type-selector {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .type-btn {
+            padding: 0.8rem 1.5rem;
+            background-color: var(--color-white);
+            border: 2px solid var(--color-primary);
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .type-btn.active, .type-btn:hover {
+            background-color: var(--color-primary);
+            color: var(--color-white);
+        }
+
+        .types-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .type-card {
+            background-color: var(--color-white);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+        }
+
+        .type-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .type-image {
+            height: 250px;
+            background-color: var(--color-gray);
+            background-size: cover;
+            background-position: center;
+        }
+
+        .type-content {
+            padding: 1.5rem;
+        }
+
+        .type-content h4 {
+            margin-bottom: 1rem;
+            color: var(--color-dark);
+        }
+
+        .type-content p {
+            margin-bottom: 1.5rem;
+        }
+
+        .type-price {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--color-primary);
+            margin-bottom: 1rem;
+        }
+
+        /* About Section */
+        .about {
+            background-color: var(--color-white);
+        }
+
+        .about-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-image {
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+        }
+
+        .about-content h2 {
+            margin-bottom: 1.5rem;
+        }
+
+        .about-content p {
+            margin-bottom: 1.5rem;
+        }
+
+        /* Contact Section */
+        .contact {
+            background-color: var(--color-dark);
+            color: var(--color-white);
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .contact-info h2 {
+            color: var(--color-white);
+        }
+
+        .contact-info p {
+            margin-bottom: 2rem;
+        }
+
+        .contact-details {
+            margin-bottom: 2rem;
+        }
+
+        .contact-detail {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-detail i {
+            color: var(--color-light);
+            font-size: 1.2rem;
+            margin-top: 0.2rem;
+        }
+
+        .contact-form .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-form label {
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-form input,
+        .contact-form textarea,
+        .contact-form select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid var(--color-bright);
+            border-radius: var(--border-radius);
+            background-color: rgba(255,255,255,0.1);
+            color: var(--color-white);
+            font-family: inherit;
+        }
+
+        .contact-form textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--color-dark);
+            color: var(--color-white);
+            padding: 3rem 0 1rem;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .footer-col h3 {
+            color: var(--color-light);
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+
+        .footer-col p, .footer-col li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background-color: var(--color-light);
+            color: var(--color-dark);
+        }
+
+        .payment-methods {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .payment-method {
+            background-color: var(--color-white);
+            color: var(--color-dark);
+            padding: 0.3rem 0.8rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* Basket Detail Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            z-index: 2000;
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            background-color: var(--color-white);
+            margin: 2rem auto;
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            max-width: 900px;
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--color-dark);
+        }
+
+        .modal-header {
+            margin-bottom: 2rem;
+        }
+
+        .modal-body {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .modal-image {
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            height: 400px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .modal-details h3 {
+            margin-bottom: 1rem;
+            color: var(--color-dark);
+        }
+
+        .modal-details p {
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-features {
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-features h4 {
+            margin-bottom: 0.5rem;
+            color: var(--color-dark);
+        }
+
+        .modal-features ul {
+            list-style-type: disc;
+            padding-left: 1.5rem;
+        }
+
+        .modal-features li {
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .about-container,
+            .contact-container,
+            .modal-body {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-list {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .menu-toggle {
+                display: block;
+                position: absolute;
+                top: 1rem;
+                right: 1.5rem;
+            }
+
+            .nav {
+                display: none;
+            }
+
+            .nav.active {
+                display: block;
+            }
+
+            .header-actions {
+                margin-top: 1rem;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .type-selector {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .type-btn {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .footer-container {
+                grid-template-columns: 1fr;
+            }
+
+            .section {
+                padding: 3rem 0;
+            }
+
+            .modal-content {
+                margin: 1rem;
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <!-- Logo Mexadrinks -->
+                <div class="logo-img" style="background-color: var(--color-primary); width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; border-radius: 50%;">M</div>
+                <div class="logo-text">Mexadrinks</div>
+            </div>
+            
+            <div class="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            
+            <nav class="nav">
+                <ul class="nav-list">
+                    <li><a href="#inicio" class="nav-link">Inicio</a></li>
+                    <li><a href="#canastas" class="nav-link">Canastas</a></li>
+                    <li><a href="#nosotros" class="nav-link">Nosotros</a></li>
+                    <li><a href="#contacto" class="nav-link">Contacto</a></li>
+                </ul>
+            </nav>
+            
+            <div class="header-actions">
+                <div class="cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero">
+        <div class="container hero-content">
+            <h1 class="hero-title">Mexadrinks - Canastas Corporativas</h1>
+            <p class="hero-subtitle">Las mejores canastas con vinos, licores y delicias para tus eventos empresariales</p>
+            <div class="hero-buttons">
+                <a href="#canastas" class="btn">Ver Canastas</a>
+                <a href="#contacto" class="btn btn-outline">Contactar</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Baskets Section -->
+    <section id="canastas" class="section">
+        <div class="container">
+            <h2 class="section-title">Nuestras Canastas Corporativas</h2>
+            <div class="baskets-grid">
+                <!-- Canasta Brindis Mexicano -->
+                <div class="basket-card" data-basket="brindis-mexicano">
+                    <div class="basket-image" style="background-image: url('media/CBM.JPG');"></div>
+                    <div class="basket-content">
+                        <h3>CANASTA BRINDIS MEXICANO</h3>
+                        <p>Una selección especial para celebrar con estilo mexicano. Incluye galletas gourmet y mix salado.</p>
+                        <button class="btn ver-tipos-btn" data-basket="brindis-mexicano">Ver Tipos</button>
+                    </div>
+                </div>
+                
+                <!-- Canasta Café & Licor -->
+                <div class="basket-card" data-basket="cafe-licor">
+                    <div class="basket-image" style="background-image: url('media/CCL.JPG');"></div>
+                    <div class="basket-content">
+                        <h3>CANASTA CAFÉ & LICOR</h3>
+                        <p>La combinación perfecta entre el aroma del café y la exquisitez de los licores.</p>
+                        <button class="btn ver-tipos-btn" data-basket="cafe-licor">Ver Tipos</button>
+                    </div>
+                </div>
+                
+                <!-- Canasta Dulce Blanco -->
+                <div class="basket-card" data-basket="dulce-blanco">
+                    <div class="basket-image" style="background-image: url('media/CDB.JPG');"></div>
+                    <div class="basket-content">
+                        <h3>CANASTA DULCE BLANCO</h3>
+                        <p>Deliciosa combinación de vinos blancos y rosados con delicias dulces.</p>
+                        <button class="btn ver-tipos-btn" data-basket="dulce-blanco">Ver Tipos</button>
+                    </div>
+                </div>
+                
+                <!-- Canasta Dulce Tentación -->
+                <div class="basket-card" data-basket="dulce-tentacion">
+                    <div class="basket-image" style="background-image: url('media/CDTE.JPG');"></div>
+                    <div class="basket-content">
+                        <h3>CANASTA DULCE TENTACIÓN</h3>
+                        <p>Una tentación irresistible con chocolates premium, nueces y galletas selectas.</p>
+                        <button class="btn ver-tipos-btn" data-basket="dulce-tentacion">Ver Tipos</button>
+                    </div>
+                </div>
+                
+                <!-- Canasta Dulce Tinto -->
+                <div class="basket-card" data-basket="dulce-tinto">
+                    <div class="basket-image" style="background-image: url('media/CDTI.JPG');"></div>
+                    <div class="basket-content">
+                        <h3>CANASTA DULCE TINTO</h3>
+                        <p>Vinos tintos excepcionales acompañados de galletas danesas y chocolate.</p>
+                        <button class="btn ver-tipos-btn" data-basket="dulce-tinto">Ver Tipos</button>
+                    </div>
+                </div>
+                
+                <!-- Canasta Rancho & Chocolate -->
+                <div class="basket-card" data-basket="rancho-chocolate">
+                    <div class="basket-image" style="background-image: url('media/CRC.JPG');"></div>
+                    <div class="basket-content">
+                        <h3>CANASTA RANCHO & CHOCOLATE</h3>
+                        <p>La combinación campirana perfecta con chocolate, palanquetas y polvorones.</p>
+                        <button class="btn ver-tipos-btn" data-basket="rancho-chocolate">Ver Tipos</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Basket Types Section (hidden by default) -->
+    <section id="tipos-canasta" class="section basket-types" style="display: none;">
+        <div class="container">
+            <h2 class="section-title" id="tipos-titulo">Tipos de Canasta</h2>
+            <div class="type-selector" id="type-selector">
+                <!-- Los botones de tipos se generarán dinámicamente -->
+            </div>
+            <div class="types-grid" id="types-grid">
+                <!-- Las tarjetas de tipos se generarán dinámicamente -->
+            </div>
+            <div style="text-align: center; margin-top: 2rem;">
+                <button class="btn btn-outline" id="volver-canastas">Volver a Canastas</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="nosotros" class="section about">
+        <div class="container">
+            <h2 class="section-title">Sobre Mexadrinks</h2>
+            <div class="about-container">
+                <div class="about-image">
+                    <div style="height: 400px; background-color: var(--color-bright); display: flex; align-items: center; justify-content: center; color: var(--color-dark); border-radius: var(--border-radius);">
+                        <i class="fas fa-store" style="font-size: 5rem;"></i>
+                    </div>
+                </div>
+                <div class="about-content">
+                    <h2>Especialistas en Canastas Corporativas</h2>
+                    <p>Mexadrinks es tu proveedor confiable de canastas corporativas para todo tipo de eventos empresariales. Contamos con más de 10 años de experiencia en el sector.</p>
+                    <p>Nuestras canastas están cuidadosamente elaboradas con productos de la más alta calidad, perfectas para regalos empresariales, eventos corporativos, aniversarios y celebraciones especiales.</p>
+                    <a href="#contacto" class="btn">Solicitar Cotización</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contacto" class="section contact">
+        <div class="container">
+            <h2 class="section-title" style="color: var(--color-white);">Contacto</h2>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h2>¿Necesitas canastas corporativas?</h2>
+                    <p>Contáctanos para recibir asesoría personalizada y cotizaciones para tu empresa.</p>
+                    
+                    <div class="contact-details">
+                        <div class="contact-detail">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Ciudad de México, México</span>
+                        </div>
+                        <div class="contact-detail">
+                            <i class="fas fa-phone"></i>
+                            <span>+52 55 1234 5678</span>
+                        </div>
+                        <div class="contact-detail">
+                            <i class="fas fa-envelope"></i>
+                            <span>ventas@mexadrinks.com</span>
+                        </div>
+                        <div class="contact-detail">
+                            <i class="fas fa-clock"></i>
+                            <span>Lunes - Viernes: 9am - 6pm</span>
+                        </div>
+                    </div>
+                    
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Nombre completo</label>
+                            <input type="text" id="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Correo electrónico</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="company">Empresa</label>
+                            <input type="text" id="company">
+                        </div>
+                        <div class="form-group">
+                            <label for="basket">Canasta de interés</label>
+                            <select id="basket">
+                                <option value="">Seleccione una canasta</option>
+                                <option value="brindis-mexicano">Brindis Mexicano</option>
+                                <option value="cafe-licor">Café & Licor</option>
+                                <option value="dulce-blanco">Dulce Blanco</option>
+                                <option value="dulce-tentacion">Dulce Tentación</option>
+                                <option value="dulce-tinto">Dulce Tinto</option>
+                                <option value="rancho-chocolate">Rancho & Chocolate</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Mensaje</label>
+                            <textarea id="message" required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Enviar Mensaje</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-col">
+                    <h3>Mexadrinks</h3>
+                    <p>Especialistas en canastas corporativas con los mejores vinos, licores y delicias gourmet.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Enlaces Rápidos</h3>
+                    <ul>
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#canastas">Canastas</a></li>
+                        <li><a href="#nosotros">Nosotros</a></li>
+                        <li><a href="#contacto">Contacto</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Canastas</h3>
+                    <ul>
+                        <li><a href="#" data-basket="brindis-mexicano" class="basket-link">Brindis Mexicano</a></li>
+                        <li><a href="#" data-basket="cafe-licor" class="basket-link">Café & Licor</a></li>
+                        <li><a href="#" data-basket="dulce-blanco" class="basket-link">Dulce Blanco</a></li>
+                        <li><a href="#" data-basket="dulce-tentacion" class="basket-link">Dulce Tentación</a></li>
+                        <li><a href="#" data-basket="dulce-tinto" class="basket-link">Dulce Tinto</a></li>
+                        <li><a href="#" data-basket="rancho-chocolate" class="basket-link">Rancho & Chocolate</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Contacto</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Ciudad de México, México</p>
+                    <p><i class="fas fa-phone"></i> +52 55 1234 5678</p>
+                    <p><i class="fas fa-envelope"></i> ventas@mexadrinks.com</p>
+                    <p><i class="fas fa-clock"></i> Lunes - Viernes: 9am - 6pm</p>
+                    
+                    <h4 style="margin-top: 1rem;">Métodos de Pago</h4>
+                    <div class="payment-methods">
+                        <span class="payment-method">Visa</span>
+                        <span class="payment-method">MC</span>
+                        <span class="payment-method">PayPal</span>
+                        <span class="payment-method">Transferencia</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 Mexadrinks. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Basket Detail Modal -->
+    <div id="basketModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="modal-header">
+                <h2 id="modalTitle">Canasta</h2>
+            </div>
+            <div class="modal-body">
+                <div class="modal-image" id="modalImage"></div>
+                <div class="modal-details">
+                    <h3 id="modalSubtitle">Tipo</h3>
+                    <p id="modalDescription">Descripción de la canasta</p>
+                    
+                    <div class="modal-features">
+                        <h4>Contenido:</h4>
+                        <ul id="modalFeatures">
+                            <!-- Características se llenarán dinámicamente -->
+                        </ul>
+                    </div>
+                    
+                    <div class="modal-price">
+                        <h4>Precio:</h4>
+                        <p id="modalPrice" style="font-size: 1.5rem; font-weight: bold; color: var(--color-primary);">$0.00</p>
+                    </div>
+                    
+                    <div class="modal-actions">
+                        <button class="btn" id="addToCart">Agregar al Carrito</button>
+                        <button class="btn btn-outline" id="closeModal">Cerrar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Datos de las canastas y sus tipos
+        const basketsData = {
+            'brindis-mexicano': {
+                name: 'CANASTA BRINDIS MEXICANO',
+                types: {
+                    1: {
+                        name: 'Tipo 1',
+                        image: 'media/CBM_1.JPG',
+                        description: 'Canasta Brindis Mexicano Tipo 1 - Perfecta para eventos corporativos',
+                        features: [
+                            'Galletas gourmet',
+                            'Mix salado',
+                            'Caja kura, tasón blanco mm, moño pátia',
+                            'Copas incluidas'
+                        ],
+                        price: ' $899.00'
+                    },
+                    2: {
+                        name: 'Tipo 2',
+                        image: 'media/CBM_2.JPG',
+                        description: 'Canasta Brindis Mexicano Tipo 2 - Ideal para regalos ejecutivos',
+                        features: [
+                            'Galletas gourmet selección premium',
+                            'Mix salado especial',
+                            'Caja kura, tasón blanco mm, moño pátia',
+                            'Copas de cristal incluidas'
+                        ],
+                        price: ' $1,199.00'
+                    },
+                    3: {
+                        name: 'Tipo 3',
+                        image: 'media/CBM_3.JPG',
+                        description: 'Canasta Brindis Mexicano Tipo 3 - La opción más exclusiva',
+                        features: [
+                            'Galletas gourmet importadas',
+                            'Mix salado gourmet',
+                            'Caja kura, tasón blanco mm, moño pátia',
+                            'Copas de cristal tallado incluidas'
+                        ],
+                        price: ' $1,499.00'
+                    }
+                }
+            },
+            'cafe-licor': {
+                name: 'CANASTA CAFÉ & LICOR',
+                types: {
+                    1: {
+                        name: 'Tipo 1',
+                        image: 'media/CCL_1.JPG',
+                        description: 'Canasta Café & Licor Tipo 1 - Combinación perfecta de aromas y sabores',
+                        features: [
+                            'Licor de café económico',
+                            'Crema de whisky 350 ml',
+                            'Balaya mini',
+                            'Licor de chocolate 375 ml'
+                        ],
+                        price: ' $799.00'
+                    },
+                    2: {
+                        name: 'Tipo 2',
+                        image: 'media/CCL_2.JPG',
+                        description: 'Canasta Café & Licor Tipo 2 - Para los amantes del café y los licores',
+                        features: [
+                            'Licor de café premium',
+                            'Crema de whisky 350 ml selección',
+                            'Balaya mini especial',
+                            'Licor de chocolate 375 ml gourmet'
+                        ],
+                        price: ' $1,099.00'
+                    },
+                    3: {
+                        name: 'Tipo 3',
+                        image: 'media/CCL_3.JPG',
+                        description: 'Canasta Café & Licor Tipo 3 - La experiencia más refinada',
+                        features: [
+                            'Licor de café de importación',
+                            'Crema de whisky 350 ml premium',
+                            'Balaya mini artesanal',
+                            'Licor de chocolate 375 ml belga'
+                        ],
+                        price: ' $1,399.00'
+                    }
+                }
+            },
+            'dulce-blanco': {
+                name: 'CANASTA DULCE BLANCO',
+                types: {
+                    1: {
+                        name: 'Tipo 1',
+                        image: 'media/CDB_1.JPG',
+                        description: 'Canasta Dulce Blanco Tipo 1 - Delicadeza y frescura en cada detalle',
+                        features: [
+                            'Vino blanco joven 750 ml',
+                            'Galletas de mantequilla',
+                            'Mix de nueces o frutos secos',
+                            'Ferrero roche 4 chocolates'
+                        ],
+                        price: ' $849.00'
+                    },
+                    2: {
+                        name: 'Tipo 2',
+                        image: 'media/CDB_2.JPG',
+                        description: 'Canasta Dulce Blanco Tipo 2 - Equilibrio perfecto entre dulce y seco',
+                        features: [
+                            'Vino blanco joven 750 ml selección',
+                            'Galletas de mantequilla artesanales',
+                            'Mix de nueces o frutos secos gourmet',
+                            'Ferrero roche 8 chocolates'
+                        ],
+                        price: ' $1,149.00'
+                    },
+                    3: {
+                        name: 'Tipo 3',
+                        image: 'media/CDB_3.JPG',
+                        description: 'Canasta Dulce Blanco Tipo 3 - Elegancia y sofisticación',
+                        features: [
+                            'Vino blanco reserva 750 ml',
+                            'Galletas de mantequilla importadas',
+                            'Mix de nueces o frutos secos premium',
+                            'Ferrero roche 12 chocolates'
+                        ],
+                        price: ' $1,449.00'
+                    },
+                    4: {
+                        name: 'Tipo 4',
+                        image: 'media/CDB_4.JPG',
+                        description: 'Canasta Dulce Blanco Tipo 4 - Experiencia premium exclusiva',
+                        features: [
+                            'Vino blanco gran reserva 750 ml',
+                            'Galletas de mantequilla de autor',
+                            'Mix de nueces o frutos secos selección',
+                            'Ferrero roche 16 chocolates'
+                        ],
+                        price: ' $1,749.00'
+                    },
+                    5: {
+                        name: 'Tipo 5',
+                        image: 'media/CDB_5.JPG',
+                        description: 'Canasta Dulce Blanco Tipo 5 - La máxima expresión de lujo',
+                        features: [
+                            'Vino blanco de edición limitada 750 ml',
+                            'Galletas de mantequilla artesanales premium',
+                            'Mix de nueces o frutos secos de importación',
+                            'Ferrero roche 24 chocolates'
+                        ],
+                        price: ' $2,199.00'
+                    }
+                }
+            },
+            'dulce-tentacion': {
+                name: 'CANASTA DULCE TENTACIÓN',
+                types: {
+                    1: {
+                        name: 'Tipo 1',
+                        image: 'media/CDTE_1.JPG',
+                        description: 'Canasta Dulce Tentación Tipo 1 - Una tentación irresistible',
+                        features: [
+                            '2 paquetes de chocolates premium',
+                            'Nueces seleccionadas',
+                            'Galletas premium',
+                            'Caja decorativa rosa-oro, moño rosa pastel'
+                        ],
+                        price: ' $699.00'
+                    },
+                    2: {
+                        name: 'Tipo 2',
+                        image: 'media/CDTE_2.JPG',
+                        description: 'Canasta Dulce Tentación Tipo 2 - Dulzura y elegancia',
+                        features: [
+                            '3 paquetes de chocolates premium',
+                            'Nueces seleccionadas gourmet',
+                            'Galletas premium importadas',
+                            'Caja decorativa rosa-oro, moño rosa pastel'
+                        ],
+                        price: ' $999.00'
+                    },
+                    3: {
+                        name: 'Tipo 3',
+                        image: 'media/CDTE_3.JPG',
+                        description: 'Canasta Dulce Tentación Tipo 3 - Delicias exquisitas',
+                        features: [
+                            '4 paquetes de chocolates premium',
+                            'Nueces seleccionadas premium',
+                            'Galletas premium de autor',
+                            'Caja decorativa rosa-oro, moño rosa pastel'
+                        ],
+                        price: ' $1,299.00'
+                    },
+                    4: {
+                        name: 'Tipo 4',
+                        image: 'media/CDTE_4.JPG',
+                        description: 'Canasta Dulce Tentación Tipo 4 - La tentación definitiva',
+                        features: [
+                            '5 paquetes de chocolates premium',
+                            'Nueces seleccionadas de importación',
+                            'Galletas premium artesanales',
+                            'Caja decorativa rosa-oro, moño rosa pastel'
+                        ],
+                        price: ' $1,599.00'
+                    }
+                }
+            },
+            'dulce-tinto': {
+                name: 'CANASTA DULCE TINTO',
+                types: {
+                    1: {
+                        name: 'Tipo 1',
+                        image: 'media/CDTI_1.JPG',
+                        description: 'Canasta Dulce Tinto Tipo 1 - Roble y chocolate en perfecta armonía',
+                        features: [
+                            'Vino tinto joven 750 ml',
+                            '3 Paq de Galletas danesas min.',
+                            'Barra de chocolate',
+                            'Bolsa de nueces'
+                        ],
+                        price: ' $799.00'
+                    },
+                    2: {
+                        name: 'Tipo 2',
+                        image: 'media/CDTI_2.JPG',
+                        description: 'Canasta Dulce Tinto Tipo 2 - Cuerpo y carácter',
+                        features: [
+                            'Vino tinto crianza 750 ml',
+                            '3 Paq de Galletas danesas selección',
+                            'Barra de chocolate premium',
+                            'Bolsa de nueces gourmet'
+                        ],
+                        price: ' $1,099.00'
+                    },
+                    3: {
+                        name: 'Tipo 3',
+                        image: 'media/CDTI_3.JPG',
+                        description: 'Canasta Dulce Tinto Tipo 3 - Reserva exclusiva',
+                        features: [
+                            'Vino tinto reserva 750 ml',
+                            '3 Paq de Galletas danesas artesanales',
+                            'Barra de chocolate belga',
+                            'Bolsa de nueces premium'
+                        ],
+                        price: ' $1,499.00'
+                    }
+                }
+            },
+            'rancho-chocolate': {
+                name: 'CANASTA RANCHO & CHOCOLATE',
+                types: {
+                    1: {
+                        name: 'Tipo 1',
+                        image: 'media/CRC_1.JPG',
+                        description: 'Canasta Rancho & Chocolate Tipo 1 - Sabor campirano auténtico',
+                        features: [
+                            'Chocolate tablita',
+                            'Palanquetas tradicionales',
+                            'Galletas polvorones',
+                            'Caja de cartón natural, semillero decorativo, moño rojo'
+                        ],
+                        price: ' $749.00'
+                    },
+                    2: {
+                        name: 'Tipo 2',
+                        image: 'media/CRC_2.JPG',
+                        description: 'Canasta Rancho & Chocolate Tipo 2 - Tradición y calidad',
+                        features: [
+                            'Chocolate tablita artesanal',
+                            'Palanquetas especiales',
+                            'Galletas polvorones gourmet',
+                            'Caja de cartón natural, semillero decorativo, moño rojo'
+                        ],
+                        price: ' $1,049.00'
+                    },
+                    3: {
+                        name: 'Tipo 3',
+                        image: 'media/CRC_3.JPG',
+                        description: 'Canasta Rancho & Chocolate Tipo 3 - Lo mejor del campo',
+                        features: [
+                            'Chocolate tablita premium',
+                            'Palanquetas artesanales',
+                            'Galletas polvorones de autor',
+                            'Caja de cartón natural, semillero decorativo, moño rojo'
+                        ],
+                        price: ' $1,349.00'
+                    }
+                }
+            }
+        };
+
+        // JavaScript para funcionalidades
+        document.addEventListener('DOMContentLoaded', function() {
+            const menuToggle = document.querySelector('.menu-toggle');
+            const nav = document.querySelector('.nav');
+            const verTiposBtns = document.querySelectorAll('.ver-tipos-btn');
+            const tiposSection = document.getElementById('tipos-canasta');
+            const canastasSection = document.getElementById('canastas');
+            const volverCanastasBtn = document.getElementById('volver-canastas');
+            const typeSelector = document.getElementById('type-selector');
+            const typesGrid = document.getElementById('types-grid');
+            const tiposTitulo = document.getElementById('tipos-titulo');
+            const basketLinks = document.querySelectorAll('.basket-link');
+            const modal = document.getElementById('basketModal');
+            const closeModal = document.querySelector('.close-modal');
+            const closeModalBtn = document.getElementById('closeModal');
+            const addToCartBtn = document.getElementById('addToCart');
+            const contactForm = document.getElementById('contactForm');
+            let currentBasket = '';
+            let currentType = '';
+
+            // Menú responsive
+            menuToggle.addEventListener('click', function() {
+                nav.classList.toggle('active');
+            });
+
+            // Cerrar menú al hacer clic en un enlace
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    nav.classList.remove('active');
+                });
+            });
+
+            // Smooth scroll para enlaces internos
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        const headerHeight = document.querySelector('header').offsetHeight;
+                        const targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset - headerHeight;
+                        
+                        window.scrollTo({
+                            top: targetPosition,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+
+            // Mostrar tipos de canasta
+            verTiposBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    currentBasket = this.getAttribute('data-basket');
+                    showBasketTypes(currentBasket);
+                });
+            });
+
+            // Enlaces de canasta en el footer
+            basketLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    currentBasket = this.getAttribute('data-basket');
+                    showBasketTypes(currentBasket);
+                    
+                    // Scroll to tipos section
+                    const tiposSection = document.getElementById('tipos-canasta');
+                    const headerHeight = document.querySelector('header').offsetHeight;
+                    const targetPosition = tiposSection.getBoundingClientRect().top + window.pageYOffset - headerHeight;
+                    
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                });
+            });
+
+            // Volver a canastas
+            volverCanastasBtn.addEventListener('click', function() {
+                tiposSection.style.display = 'none';
+                canastasSection.style.display = 'block';
+                
+                // Scroll to canastas section
+                const headerHeight = document.querySelector('header').offsetHeight;
+                const targetPosition = canastasSection.getBoundingClientRect().top + window.pageYOffset - headerHeight;
+                
+                window.scrollTo({
+                    top: targetPosition,
+                    behavior: 'smooth'
+                });
+            });
+
+            // Función para mostrar tipos de canasta
+            function showBasketTypes(basketId) {
+                const basket = basketsData[basketId];
+                if (!basket) return;
+                
+                // Actualizar título
+                tiposTitulo.textContent = `Tipos de ${basket.name}`;
+                
+                // Generar botones de tipos
+                typeSelector.innerHTML = '';
+                Object.keys(basket.types).forEach(typeKey => {
+                    const type = basket.types[typeKey];
+                    const button = document.createElement('button');
+                    button.className = 'type-btn';
+                    button.textContent = type.name;
+                    button.setAttribute('data-type', typeKey);
+                    
+                    if (typeKey === '1') {
+                        button.classList.add('active');
+                    }
+                    
+                    button.addEventListener('click', function() {
+                        // Remover clase active de todos los botones
+                        document.querySelectorAll('.type-btn').forEach(btn => {
+                            btn.classList.remove('active');
+                        });
+                        
+                        // Agregar clase active al botón clickeado
+                        this.classList.add('active');
+                        
+                        // Filtrar tipos
+                        filterTypes(basketId, typeKey);
+                    });
+                    
+                    typeSelector.appendChild(button);
+                });
+                
+                // Generar tarjetas de tipos
+                filterTypes(basketId, '1');
+                
+                // Mostrar sección de tipos y ocultar canastas
+                tiposSection.style.display = 'block';
+                canastasSection.style.display = 'none';
+                
+                // Scroll to tipos section
+                const headerHeight = document.querySelector('header').offsetHeight;
+                const targetPosition = tiposSection.getBoundingClientRect().top + window.pageYOffset - headerHeight;
+                
+                window.scrollTo({
+                    top: targetPosition,
+                    behavior: 'smooth'
+                });
+            }
+
+            // Función para filtrar tipos
+            function filterTypes(basketId, typeKey) {
+                const basket = basketsData[basketId];
+                if (!basket) return;
+                
+                typesGrid.innerHTML = '';
+                
+                // Si se selecciona "Todos", mostrar todos los tipos
+                if (typeKey === 'all') {
+                    Object.keys(basket.types).forEach(key => {
+                        const type = basket.types[key];
+                        createTypeCard(basketId, key, type);
+                    });
+                } else {
+                    // Mostrar solo el tipo seleccionado
+                    const type = basket.types[typeKey];
+                    if (type) {
+                        createTypeCard(basketId, typeKey, type);
+                    }
+                }
+            }
+
+            // Función para crear tarjeta de tipo
+            function createTypeCard(basketId, typeKey, type) {
+                const card = document.createElement('div');
+                card.className = 'type-card';
+                
+                card.innerHTML = `
+                    <div class="type-image" style="background-image: url('${type.image}');"></div>
+                    <div class="type-content">
+                        <h4>${type.name}</h4>
+                        <p>${type.description}</p>
+                        <div class="type-price">${type.price}</div>
+                        <button class="btn ver-detalles-btn" data-basket="${basketId}" data-type="${typeKey}">Ver Detalles</button>
+                    </div>
+                `;
+                
+                typesGrid.appendChild(card);
+                
+                // Agregar evento al botón de ver detalles
+                const verDetallesBtn = card.querySelector('.ver-detalles-btn');
+                verDetallesBtn.addEventListener('click', function() {
+                    const basketId = this.getAttribute('data-basket');
+                    const typeKey = this.getAttribute('data-type');
+                    showBasketDetails(basketId, typeKey);
+                });
+            }
+
+            // Mostrar detalles de la canasta en modal
+            function showBasketDetails(basketId, typeKey) {
+                const basket = basketsData[basketId];
+                if (!basket) return;
+                
+                const type = basket.types[typeKey];
+                if (!type) return;
+                
+                currentBasket = basketId;
+                currentType = typeKey;
+                
+                // Actualizar modal
+                document.getElementById('modalTitle').textContent = `${basket.name} - ${type.name}`;
+                document.getElementById('modalSubtitle').textContent = type.name;
+                document.getElementById('modalDescription').textContent = type.description;
+                document.getElementById('modalImage').style.backgroundImage = `url('${type.image}')`;
+                document.getElementById('modalPrice').textContent = type.price;
+                
+                // Actualizar características
+                const featuresList = document.getElementById('modalFeatures');
+                featuresList.innerHTML = '';
+                type.features.forEach(feature => {
+                    const li = document.createElement('li');
+                    li.textContent = feature;
+                    featuresList.appendChild(li);
+                });
+                
+                // Mostrar modal
+                modal.style.display = 'block';
+            }
+
+            // Cerrar modal
+            closeModal.addEventListener('click', function() {
+                modal.style.display = 'none';
+            });
+
+            closeModalBtn.addEventListener('click', function() {
+                modal.style.display = 'none';
+            });
+
+            // Cerrar modal al hacer clic fuera
+            window.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+
+            // Agregar al carrito
+            addToCartBtn.addEventListener('click', function() {
+                const basket = basketsData[currentBasket];
+                if (!basket) return;
+                
+                const type = basket.types[currentType];
+                if (!type) return;
+                
+                // Actualizar contador del carrito
+                const cartCount = document.querySelector('.cart-count');
+                let count = parseInt(cartCount.textContent);
+                count++;
+                cartCount.textContent = count;
+                
+                // Mostrar mensaje de confirmación
+                alert(`¡${basket.name} - ${type.name} agregado al carrito!`);
+                
+                // Cerrar modal
+                modal.style.display = 'none';
+            });
+
+            // Validación del formulario de contacto
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    // Validación básica
+                    const name = document.getElementById('name').value;
+                    const email = document.getElementById('email').value;
+                    const message = document.getElementById('message').value;
+                    
+                    if (!name || !email || !message) {
+                        alert('Por favor, complete todos los campos obligatorios');
+                        return;
+                    }
+                    
+                    // Aquí iría la lógica para enviar el formulario
+                    alert('¡Gracias por su mensaje! Nos pondremos en contacto pronto.');
+                    contactForm.reset();
+                });
+            }
+        });
+    </script>
+</body>
+</html>
